@@ -1,6 +1,8 @@
+using AutoMapper;
 using ExtraApi.Application.Mediator.Commands.TagCommands;
 using ExtraApi.Application.Mediator.Queries.TagQueries;
 using ExtraApi.Application.Mediator.Results.TagResults.QueryResults;
+using ExtraApi.Validators.RequestModels.Tags;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,10 +13,12 @@ namespace ExtraApi.WebApi.Controllers
     public class TagsController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly IMapper _mapper;
 
-        public TagsController(IMediator mediator)
+        public TagsController(IMediator mediator, IMapper mapper)
         {
             _mediator = mediator;
+            _mapper = mapper;
         }
 
         [HttpGet]
@@ -34,15 +38,17 @@ namespace ExtraApi.WebApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateTag(CreateTagCommand command)
+        public async Task<IActionResult> CreateTag(CreateTagRequestModel model)
         {
+            var command = _mapper.Map<CreateTagCommand>(model);
             var result = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetTag), new { id = result.Id }, result);
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateTag(UpdateTagCommand command)
+        public async Task<IActionResult> UpdateTag(UpdateTagRequestModel model)
         {
+            var command = _mapper.Map<UpdateTagCommand>(model);
             var result = await _mediator.Send(command);
             if (result == null)
                 return NotFound();

@@ -5,8 +5,8 @@ namespace ExtraApi.Application.Mediator.Commands.CommentCommands
 {
     public class CreateCommentCommand : IRequest<GetCommentCommandResult>
     {
+        public int PostId { get; set; }
         public string AuthorName { get; set; }
         public string Text { get; set; }
-
     }
 }

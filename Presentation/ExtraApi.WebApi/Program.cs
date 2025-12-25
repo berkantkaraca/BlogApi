@@ -20,7 +20,7 @@ namespace ExtraApi.WebApi
             builder.Services.AddMapperService();
             builder.Services.AddDbContextServices();
             builder.Services.AddRepositoryServices();
-            builder.Services.AddValidatorServices();
+            builder.Services.AddValidatorServices(); // RequestModel Validators (API sınırı)
 
             builder.Services.AddCors();
 

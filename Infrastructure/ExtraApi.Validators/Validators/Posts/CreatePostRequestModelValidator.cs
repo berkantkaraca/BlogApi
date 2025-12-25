@@ -8,12 +8,19 @@ namespace ExtraApi.Validators.Validators.Posts
     {
         public CreatePostRequestModelValidator()
         {
+            // Draft için Title opsiyonel, Published için zorunlu
             RuleFor(x => x.Title)
-                .NotEmpty().WithMessage("Title boş olamaz")
-                .MaximumLength(200).WithMessage("Title en fazla 200 karakter olabilir");
+                .NotEmpty().WithMessage("Published durumda Title boş olamaz")
+                .When(x => x.PostStatus == PostStatus.Published);
 
+            RuleFor(x => x.Title)
+                .MaximumLength(200).WithMessage("Title en fazla 200 karakter olabilir")
+                .When(x => !string.IsNullOrEmpty(x.Title));
+
+            // Draft için Content opsiyonel, Published için zorunlu
             RuleFor(x => x.Content)
-                .NotEmpty().WithMessage("Content boş olamaz");
+                .NotEmpty().WithMessage("Published durumda Content boş olamaz")
+                .When(x => x.PostStatus == PostStatus.Published);
 
             RuleFor(x => x.Excerpt)
                 .MaximumLength(500).WithMessage("Excerpt en fazla 500 karakter olabilir")

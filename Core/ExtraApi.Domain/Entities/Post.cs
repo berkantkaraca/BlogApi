@@ -15,6 +15,6 @@ namespace ExtraApi.Domain.Entities
         //Relations
         public virtual ICollection<PostCategory> PostCategories { get; set; }
         public virtual ICollection<PostTag> PostTags { get; set; }
-
+        public virtual ICollection<Comment> Comments { get; set; }
     }
 }

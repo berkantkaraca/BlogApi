@@ -7,6 +7,9 @@ namespace ExtraApi.Validators.Validators.Comments
     {
         public CreateCommentRequestModelValidator()
         {
+            RuleFor(x => x.PostId)
+                .GreaterThan(0).WithMessage("Geçersiz PostId");
+
             RuleFor(x => x.AuthorName)
                 .NotEmpty().WithMessage("AuthorName boş olamaz")
                 .MaximumLength(100).WithMessage("AuthorName en fazla 100 karakter olabilir");

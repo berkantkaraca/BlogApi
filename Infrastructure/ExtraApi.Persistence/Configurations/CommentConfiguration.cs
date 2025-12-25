@@ -24,6 +24,12 @@ namespace ExtraApi.Persistence.Configurations
 
             builder.Property(x => x.CreatedDate)
                 .IsRequired();
+
+            // Post ilişkisi
+            builder.HasOne(x => x.Post)
+                .WithMany(x => x.Comments)
+                .HasForeignKey(x => x.PostId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

@@ -11,5 +11,8 @@ namespace ExtraApi.Domain.Entities
         public string Text { get; set; }
         public CommentApproveStatus CommentApproveStatus { get; set; }
 
+        // Relations
+        public int PostId { get; set; }
+        public virtual Post Post { get; set; }
     }
 }

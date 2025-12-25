@@ -1,6 +1,8 @@
+using AutoMapper;
 using ExtraApi.Application.Mediator.Commands.CommentCommands;
 using ExtraApi.Application.Mediator.Queries.CommentQueries;
 using ExtraApi.Application.Mediator.Results.CommentResults.QueryResults;
+using ExtraApi.Validators.RequestModels.Comments;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,10 +13,12 @@ namespace ExtraApi.WebApi.Controllers
     public class CommentsController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly IMapper _mapper;
 
-        public CommentsController(IMediator mediator)
+        public CommentsController(IMediator mediator, IMapper mapper)
         {
             _mediator = mediator;
+            _mapper = mapper;
         }
 
         [HttpGet]
@@ -34,15 +38,17 @@ namespace ExtraApi.WebApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateComment(CreateCommentCommand command)
+        public async Task<IActionResult> CreateComment(CreateCommentRequestModel model)
         {
+            var command = _mapper.Map<CreateCommentCommand>(model);
             var result = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetComment), new { id = result.Id }, result);
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdateComment(UpdateCommentCommand command)
+        public async Task<IActionResult> UpdateComment(UpdateCommentRequestModel model)
         {
+            var command = _mapper.Map<UpdateCommentCommand>(model);
             var result = await _mediator.Send(command);
             if (result == null)
                 return NotFound();

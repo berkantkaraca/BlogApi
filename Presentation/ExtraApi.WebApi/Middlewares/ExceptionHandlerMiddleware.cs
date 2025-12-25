@@ -1,3 +1,4 @@
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
 using System.Text.Json;
@@ -19,6 +20,10 @@ namespace ExtraApi.WebApi.Middlewares
             {
                 await _next(context);
             }
+            catch (ValidationException ex)
+            {
+                await HandleValidationExceptionAsync(context, ex);
+            }
             catch (DbUpdateException ex)
             {
                 await HandleDbUpdateExceptionAsync(context, ex);
@@ -27,6 +32,28 @@ namespace ExtraApi.WebApi.Middlewares
             {
                 await HandleExceptionAsync(context, ex);
             }
+        }
+
+        private static async Task HandleValidationExceptionAsync(HttpContext context, ValidationException ex)
+        {
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
+
+            var errors = ex.Errors.Select(e => new
+            {
+                Field = e.PropertyName,
+                Message = e.ErrorMessage
+            });
+
+            var response = new
+            {
+                StatusCode = context.Response.StatusCode,
+                Message = "Validation hatası",
+                Errors = errors
+            };
+
+            var json = JsonSerializer.Serialize(response);
+            await context.Response.WriteAsync(json);
         }
 
         private static async Task HandleDbUpdateExceptionAsync(HttpContext context, DbUpdateException ex)

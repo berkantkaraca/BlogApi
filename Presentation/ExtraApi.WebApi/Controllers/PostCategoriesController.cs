@@ -1,6 +1,8 @@
+using AutoMapper;
 using ExtraApi.Application.Mediator.Commands.PostCategoryCommands;
 using ExtraApi.Application.Mediator.Queries.PostCategoryQueries;
 using ExtraApi.Application.Mediator.Results.PostCategoryResults.QueryResults;
+using ExtraApi.Validators.RequestModels.PostCategories;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,10 +13,12 @@ namespace ExtraApi.WebApi.Controllers
     public class PostCategoriesController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly IMapper _mapper;
 
-        public PostCategoriesController(IMediator mediator)
+        public PostCategoriesController(IMediator mediator, IMapper mapper)
         {
             _mediator = mediator;
+            _mapper = mapper;
         }
 
         [HttpGet]
@@ -34,15 +38,17 @@ namespace ExtraApi.WebApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreatePostCategory(CreatePostCategoryCommand command)
+        public async Task<IActionResult> CreatePostCategory(CreatePostCategoryRequestModel model)
         {
+            var command = _mapper.Map<CreatePostCategoryCommand>(model);
             var result = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetPostCategory), new { id = result.Id }, result);
         }
 
         [HttpPut]
-        public async Task<IActionResult> UpdatePostCategory(UpdatePostCategoryCommand command)
+        public async Task<IActionResult> UpdatePostCategory(UpdatePostCategoryRequestModel model)
         {
+            var command = _mapper.Map<UpdatePostCategoryCommand>(model);
             var result = await _mediator.Send(command);
             if (result == null)
                 return NotFound();
