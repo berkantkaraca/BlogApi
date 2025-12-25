@@ -22,6 +22,8 @@ namespace ExtraApi.WebApi
             builder.Services.AddRepositoryServices();
             builder.Services.AddValidatorServices();
 
+            builder.Services.AddCors();
+
             var app = builder.Build();
 
             app.UseMiddleware<ExceptionHandlerMiddleware>();
