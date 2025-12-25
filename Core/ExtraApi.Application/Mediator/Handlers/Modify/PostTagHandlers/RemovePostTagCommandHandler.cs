@@ -21,7 +21,7 @@ namespace ExtraApi.Application.Mediator.Handlers.Modify.PostTagHandlers
         public async Task<GetPostTagCommandResult> Handle(RemovePostTagCommand request, CancellationToken cancellationToken)
         {
             PostTag postTag = await _repository.GetByIdAsync(request.Id);
-            await _repository.DeleteAsync(postTag);
+            await _repository.SoftDeleteAsync(postTag);
 
             return _mapper.Map<GetPostTagCommandResult>(postTag);
         }

@@ -21,7 +21,7 @@ namespace ExtraApi.Application.Mediator.Handlers.Modify.CommentHandlers
         public async Task<GetCommentCommandResult> Handle(RemoveCommentCommand request, CancellationToken cancellationToken)
         {
             Comment comment = await _repository.GetByIdAsync(request.Id);
-            await _repository.DeleteAsync(comment);
+            await _repository.SoftDeleteAsync(comment);
 
             return _mapper.Map<GetCommentCommandResult>(comment);
         }

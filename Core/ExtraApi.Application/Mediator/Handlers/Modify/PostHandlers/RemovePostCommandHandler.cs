@@ -21,7 +21,7 @@ namespace ExtraApi.Application.Mediator.Handlers.Modify.PostHandlers
         public async Task<GetPostCommandResult> Handle(RemovePostCommands request, CancellationToken cancellationToken)
         {
             Post post = await _repository.GetByIdAsync(request.Id);
-            await _repository.DeleteAsync(post);
+            await _repository.SoftDeleteAsync(post);
 
             return _mapper.Map<GetPostCommandResult>(post);
         }

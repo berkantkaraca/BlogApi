@@ -30,6 +30,13 @@ namespace ExtraApi.Persistence.RepositoryConcretes
             await SaveChangesAsync();
         }
 
+        public async Task SoftDeleteAsync(T entity)
+        {
+            entity.DeletedDate = DateTime.Now;
+            entity.Status = Domain.Enums.DataStatus.Deleted;
+            await SaveChangesAsync();
+        }
+
         public async Task<List<T>> GetAllAsync()
         {
             return await _dbSet.ToListAsync();

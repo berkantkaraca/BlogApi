@@ -30,36 +30,42 @@ namespace ExtraApi.Application.MappingProfiles
             CreateMap<UpdateCategoryCommand, Category>();
             CreateMap<Category, GetCategoryCommandResult>();
             CreateMap<Category, GetCategoryQueryResult>();
+            CreateMap<Category, GetCategoryByIdQueryResult>();
 
             //Post
             CreateMap<CreatePostCommands, Post>();
             CreateMap<UpdatePostCommands, Post>();
             CreateMap<Post, GetPostCommandResult>();
             CreateMap<Post, GetPostQueryResult>();
+            CreateMap<Post, GetPostByIdQueryResult>();
 
             //Comment
             CreateMap<CreateCommentCommand, Comment>();
             CreateMap<UpdateCommentCommand, Comment>();
             CreateMap<Comment, GetCommentCommandResult>();
             CreateMap<Comment, GetCommentQueryResult>();
+            CreateMap<Comment, GetCommentByIdQueryResult>();
 
             //Tag
             CreateMap<CreateTagCommand, Tag>();
             CreateMap<UpdateTagCommand, Tag>();
             CreateMap<Tag, GetTagCommandResult>();
             CreateMap<Tag, GetTagQueryResult>();
+            CreateMap<Tag, GetTagByIdQueryResult>();
 
             //PostCategory
             CreateMap<CreatePostCategoryCommand, PostCategory>();
             CreateMap<UpdatePostCategoryCommand, PostCategory>();
             CreateMap<PostCategory, GetPostCategoryCommandResult>();
             CreateMap<PostCategory, GetPostCategoryQueryResult>();
+            CreateMap<PostCategory, GetPostCategoryByIdQueryResult>();
 
             //PostTag
             CreateMap<CreatePostTagCommand, PostTag>();
             CreateMap<UpdatePostTagCommand, PostTag>();
             CreateMap<PostTag, GetPostTagCommandResult>();
             CreateMap<PostTag, GetPostTagQueryResult>();
+            CreateMap<PostTag, GetPostTagByIdQueryResult>();
         }
     }
 }

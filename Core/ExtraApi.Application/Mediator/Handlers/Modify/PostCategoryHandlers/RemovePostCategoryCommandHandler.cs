@@ -21,7 +21,7 @@ namespace ExtraApi.Application.Mediator.Handlers.Modify.PostCategoryHandlers
         public async Task<GetPostCategoryByIdCommandResult> Handle(RemovePostCategoryCommand request, CancellationToken cancellationToken)
         {
             PostCategory postCategory = await _repository.GetByIdAsync(request.Id);
-            await _repository.DeleteAsync(postCategory);
+            await _repository.SoftDeleteAsync(postCategory);
 
             return _mapper.Map<GetPostCategoryByIdCommandResult>(postCategory);
         }

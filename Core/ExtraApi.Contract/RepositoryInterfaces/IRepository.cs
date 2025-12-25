@@ -14,6 +14,7 @@ namespace ExtraApi.Contract.RepositoryInterfaces
         Task CreateAsync(T entity);
         Task UpdateAsync(T oldEntity, T newEntity);
         Task DeleteAsync(T entity);
+        Task SoftDeleteAsync(T entity);
         Task<int> SaveChangesAsync();
     }
 }
