@@ -1,3 +1,4 @@
+using ExtraApi.Application.Mediator.Handlers.Read.CategoryHandlers;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ExtraApi.Application.DependencyResolvers
@@ -6,7 +7,7 @@ namespace ExtraApi.Application.DependencyResolvers
     {
         public static void AddHandlerService(this IServiceCollection services)
         {
-            //services.AddMediatR(x => x.RegisterServicesFromAssembly(typeof(GetAuthorByIdQueryHandler).Assembly));
+            services.AddMediatR(x => x.RegisterServicesFromAssembly(typeof(GetCategoryByIdQueryHandler).Assembly));
         }
     }
 }
