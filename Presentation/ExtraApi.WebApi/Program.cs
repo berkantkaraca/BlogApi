@@ -2,6 +2,7 @@
 using ExtraApi.Application.DependencyResolvers;
 using ExtraApi.Persistence.DependencyResolvers;
 using ExtraApi.Validators.DependencyResolvers;
+using ExtraApi.WebApi.Middlewares;
 
 namespace ExtraApi.WebApi
 {
@@ -22,6 +23,8 @@ namespace ExtraApi.WebApi
             builder.Services.AddValidatorServices();
 
             var app = builder.Build();
+
+            app.UseMiddleware<ExceptionHandlerMiddleware>();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
