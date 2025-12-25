@@ -84,6 +84,9 @@ namespace ExtraApi.Persistence.Migrations
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -95,6 +98,8 @@ namespace ExtraApi.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PostId");
 
                     b.ToTable("Comments");
                 });
@@ -246,6 +251,17 @@ namespace ExtraApi.Persistence.Migrations
                     b.ToTable("Tags");
                 });
 
+            modelBuilder.Entity("ExtraApi.Domain.Entities.Comment", b =>
+                {
+                    b.HasOne("ExtraApi.Domain.Entities.Post", "Post")
+                        .WithMany("Comments")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+                });
+
             modelBuilder.Entity("ExtraApi.Domain.Entities.PostCategory", b =>
                 {
                     b.HasOne("ExtraApi.Domain.Entities.Category", "Category")
@@ -291,6 +307,8 @@ namespace ExtraApi.Persistence.Migrations
 
             modelBuilder.Entity("ExtraApi.Domain.Entities.Post", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("PostCategories");
 
                     b.Navigation("PostTags");
