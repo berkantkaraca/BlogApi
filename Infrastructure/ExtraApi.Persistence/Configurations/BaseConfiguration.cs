@@ -1,4 +1,4 @@
-using Library.Domain.Interfaces;
+using ExtraApi.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
