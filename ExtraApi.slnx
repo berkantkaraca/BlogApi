@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="Core/ExtraApi.Application/ExtraApi.Application.csproj" />
+    <Project Path="Core/ExtraApi.Contract/ExtraApi.Contract.csproj" />
+    <Project Path="Core/ExtraApi.Domain/ExtraApi.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/ExtraApi.Persistence/ExtraApi.Persistence.csproj" />
+    <Project Path="Infrastructure/ExtraApi.Validators/ExtraApi.Validators.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="Presentation/ExtraApi.WebApi/ExtraApi.WebApi.csproj" />
+  </Folder>
+</Solution>

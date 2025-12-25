@@ -1,0 +1,6 @@
+@ExtraApi.WebApi_HostAddress = http://localhost:5127
+
+GET {{ExtraApi.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
