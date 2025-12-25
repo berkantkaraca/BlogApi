@@ -39,12 +39,12 @@ namespace ExtraApi.Persistence.RepositoryConcretes
 
         public async Task<List<T>> GetAllAsync()
         {
-            return await _dbSet.ToListAsync();
+            return await _dbSet.Where(x => x.Status != Domain.Enums.DataStatus.Deleted).ToListAsync();
         }
 
         public async Task<T> GetByIdAsync(int id)
         {
-            return await _dbSet.FindAsync(id);
+            return await _dbSet.Where(x => x.Status != Domain.Enums.DataStatus.Deleted).FirstOrDefaultAsync(x => x.Id == id);
         }
 
         public async Task<int> SaveChangesAsync()
